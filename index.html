@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>古北悦公馆 · 工单客诉运营看板（2026年）</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#eef2f7;color:#1e293b}
@@ -34,37 +34,15 @@ footer{padding:0 36px 30px;color:#94a3b8;font-size:13px;line-height:1.8}
 .editing [data-edit]:focus{outline:2px solid #2563eb;background:#eff6ff}
 #editBtn.on{background:#2563eb;color:#fff}
 @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.banner,.toolbar,.kpis,.tabs{padding-left:16px;padding-right:16px}.panel{margin:0 16px 20px}}
-
-:root{color-scheme:light}
-.toolbar select,.toolbar button,.toolbar label{min-height:36px}
-.tab{min-height:38px;display:flex;align-items:center}
-td,th{overflow-wrap:anywhere}
-td{white-space:pre-line}
-.bar-track{min-width:24px}
-@media(max-width:720px){
- .banner{padding:22px 16px}.banner h1{font-size:24px;line-height:1.3}
- .panel{padding:18px 16px;border-radius:14px}
- .tabs{gap:6px}.tab{padding:9px 13px;border-radius:10px;font-size:14px}
- .kpis{gap:10px}.kpi{padding:14px}.kpi .v{font-size:26px}
- .bar-label{width:98px;font-size:13px;flex-shrink:0}.bar-val{width:54px;font-size:13px;flex-shrink:0}
- table,tbody,tr,td{display:block;width:100%}
- thead{display:none}
- tr{border:1px solid #dbe3ee;border-radius:10px;margin:0 0 10px;padding:6px 4px;background:#fff}
- tr:nth-child(even) td{background:transparent}
- td{border-bottom:1px solid #eef2f7;padding:7px 10px}
- td:last-child{border-bottom:0}
- td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:#2563eb;margin-bottom:2px}
- footer{padding:0 16px 26px}
-}
-@media print{.toolbar,.tabs{display:none}.panel{display:block!important;box-shadow:none;margin:0 0 18px}body{background:#fff}}
 </style></head><body>
 <div class="banner"><h1>古北悦公馆 · 工单客诉运营看板</h1><p>2026年数据 · 报事报修 / 咨询建议 / 业主投诉 / 12345客诉 · 更新于2026-12-15</p></div>
 <div class="toolbar"><label>统计月份 <select id="monthSel"><option value="">全年</option><option value="2026-01">2026-01</option><option value="2026-02">2026-02</option><option value="2026-03">2026-03</option><option value="2026-04">2026-04</option><option value="2026-05">2026-05</option><option value="2026-06">2026-06</option><option value="2026-07">2026-07</option><option value="2026-08">2026-08</option><option value="2026-09">2026-09</option><option value="2026-10">2026-10</option><option value="2026-11">2026-11</option><option value="2026-12">2026-12</option></select></label>
 <button onclick="document.getElementById('monthSel').value='';filterMonth()">清除筛选</button>
+<button onclick="window.print()">打印</button>
 <button id="editBtn" onclick="toggleEdit()">编辑模式</button>
 <button onclick="exportData()">导出数据</button>
 <label style="border:1px solid #b6c4d8;border-radius:8px;padding:7px 14px;cursor:pointer;background:#fff">导入数据<input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(this)"></label>
-<button id="resetBtn" onclick="resetData()">恢复默认</button>
+<button onclick="resetData()">恢复默认</button>
 <span id="saveTip" style="color:#16a34a"></span>
 <span id="monthInfo" style="color:#64748b"></span></div>
 <div class="kpis">
@@ -72,7 +50,7 @@ td{white-space:pre-line}
 <div class="kpi"><div class="v">99.2%</div><div class="l">报修关闭率</div><div class="s">已关闭745 · 未关闭6</div></div>
 <div class="kpi"><div class="v">1890</div><div class="l">咨询建议</div><div class="s">去重后 · 未办结1条</div></div>
 <div class="kpi"><div class="v">60</div><div class="l">业主投诉</div><div class="s">已解决48 · 未解决7</div></div>
-<div class="kpi"><div class="v">8</div><div class="l">12345客诉</div><div class="s">住户A重复5次</div></div>
+<div class="kpi"><div class="v">8</div><div class="l">12345客诉</div><div class="s">7-701重复5次</div></div>
 <div class="kpi"><div class="v">133</div><div class="l">报修超时</div><div class="s">超时率17.7%</div></div>
 </div>
 <div class="tabs" id="tabs"></div>
@@ -110,11 +88,11 @@ td{white-space:pre-line}
 <h2>业主诉求分析（业主投诉60 + 12345客诉8 = 68条）</h2>
 <div class="grid2"><div><h3>主题条次（多主题多计，共149条次）</h3><div class="bar-row"><span class="bar-label">保洁卫生/异味</span><div class="bar-track"><div class="bar-fill" style="width:100.0%;background:#2563eb"></div></div><span class="bar-val">27条</span></div><div class="bar-row"><span class="bar-label">门重/自动门</span><div class="bar-track"><div class="bar-fill" style="width:85.2%;background:#2563eb"></div></div><span class="bar-val">23条</span></div><div class="bar-row"><span class="bar-label">其他</span><div class="bar-track"><div class="bar-fill" style="width:77.8%;background:#2563eb"></div></div><span class="bar-val">21条</span></div><div class="bar-row"><span class="bar-label">电梯空调</span><div class="bar-track"><div class="bar-fill" style="width:70.4%;background:#2563eb"></div></div><span class="bar-val">19条</span></div><div class="bar-row"><span class="bar-label">梯控/外来人员进出</span><div class="bar-track"><div class="bar-fill" style="width:44.4%;background:#2563eb"></div></div><span class="bar-val">12条</span></div><div class="bar-row"><span class="bar-label">垃圾清运</span><div class="bar-track"><div class="bar-fill" style="width:44.4%;background:#2563eb"></div></div><span class="bar-val">12条</span></div><div class="bar-row"><span class="bar-label">渗漏水</span><div class="bar-track"><div class="bar-fill" style="width:40.7%;background:#2563eb"></div></div><span class="bar-val">11条</span></div><div class="bar-row"><span class="bar-label">噪音</span><div class="bar-track"><div class="bar-fill" style="width:33.3%;background:#2563eb"></div></div><span class="bar-val">9条</span></div><div class="bar-row"><span class="bar-label">车辆/车位</span><div class="bar-track"><div class="bar-fill" style="width:29.6%;background:#2563eb"></div></div><span class="bar-val">8条</span></div><div class="bar-row"><span class="bar-label">房修响应慢</span><div class="bar-track"><div class="bar-fill" style="width:18.5%;background:#2563eb"></div></div><span class="bar-val">5条</span></div><div class="bar-row"><span class="bar-label">电梯故障</span><div class="bar-track"><div class="bar-fill" style="width:7.4%;background:#2563eb"></div></div><span class="bar-val">2条</span></div></div>
 <div><h3>主题占比</h3><table><thead><tr><th>主题</th><th>条次</th><th>占比</th></tr></thead><tbody><tr><td>保洁卫生/异味</td><td>27</td><td>39.7%</td></tr><tr><td>门重/自动门</td><td>23</td><td>33.8%</td></tr><tr><td>其他</td><td>21</td><td>30.9%</td></tr><tr><td>电梯空调</td><td>19</td><td>27.9%</td></tr><tr><td>梯控/外来人员进出</td><td>12</td><td>17.6%</td></tr><tr><td>垃圾清运</td><td>12</td><td>17.6%</td></tr><tr><td>渗漏水</td><td>11</td><td>16.2%</td></tr><tr><td>噪音</td><td>9</td><td>13.2%</td></tr><tr><td>车辆/车位</td><td>8</td><td>11.8%</td></tr><tr><td>房修响应慢</td><td>5</td><td>7.4%</td></tr><tr><td>电梯故障</td><td>2</td><td>2.9%</td></tr></tbody></table></div></div>
-<h3>重复投诉住户</h3>
-<table><thead><tr><th>住户代号</th><th>次数</th><th>说明</th></tr></thead><tbody><tr><td>住户A</td><td>5</td><td>业主投诉1 + 12345共4，唯一跨表重复</td></tr><tr><td>住户B</td><td>2</td><td>12345表内2次，渗漏+房修响应慢</td></tr><tr><td>住户C</td><td>2</td><td>业主投诉表内2次，连廊渗漏+门重</td></tr></tbody></table>
+<h3>重复投诉房号</h3>
+<table><thead><tr><th>房号</th><th>次数</th><th>说明</th></tr></thead><tbody><tr><td>7-701</td><td>5</td><td>业主投诉1 + 12345共4，唯一跨表重复</td></tr><tr><td>9-802</td><td>2</td><td>12345表内2次，渗漏+房修响应慢</td></tr><tr><td>11-1006</td><td>2</td><td>业主投诉表内2次，连廊渗漏+门重</td></tr></tbody></table>
 <div class="note">保洁异味阶段性解决未根治；门重/自动门多为方案驳回式沟通结案；垃圾清运全标已解决但诉求未实质满足；渗漏、噪音、房修响应慢仍有未闭环。建议：门重与电梯空调转项目型闭环，保洁异味设7–14天回访，重复户升级预警。</div>
 <h3>业主投诉未解决清单（7条）</h3>
-<table><thead><tr><th>序号</th><th>住户代号</th><th>投诉内容</th><th>跟进情况</th></tr></thead><tbody><tr><td>8</td><td>住户D</td><td>1.B1门把手凹洞/1楼掉漆
+<table><thead><tr><th>序号</th><th>房号</th><th>投诉内容</th><th>跟进情况</th></tr></thead><tbody><tr><td>8</td><td>3-202</td><td>1.B1门把手凹洞/1楼掉漆
 2.2356架空层墙面底部渗漏
 3.11楼m层人员任意进出，门不关上，渗漏水
 4.b1-b2车库墙面底部渗漏。坡道渗漏
@@ -122,13 +100,13 @@ td{white-space:pre-line}
 6.可视一直检测失败</td><td>1.暂时无法解决
 2.已告知房修质保期修复
 3.巡检关注
-其余已线下沟通</td></tr><tr><td>14</td><td>住户E</td><td>顶楼水箱泵噪音</td><td>房修已跟进，12月更换</td></tr><tr><td>22</td><td>住户F</td><td>1.一楼门把手掉漆</td><td>1.等待维修</td></tr><tr><td>38</td><td>住户G</td><td>对门公区放自行车，水表间放杂物</td><td>已和对门进行沟通，街道和片区民警也上门进行沟通，由民警进行协调。</td></tr><tr><td>53</td><td>住户C/住户H/住户I/住户J/住户K/住户L/住户M等大部分业主</td><td>连廊要求加装玻璃窗户（台风天雨水严重，门缝漏风漏水至户内</td><td>已沟通，不满意希望跟进</td></tr><tr><td>54</td><td>住户N/住户C</td><td>反馈推拉门重（尤其老年人入住居多）</td><td>已沟通，不满意希望跟进</td></tr><tr><td>55</td><td>住户O</td><td>对私密隐私极为注重，对保洁要求较高</td><td>拒绝沟通</td></tr></tbody></table>
+其余已线下沟通</td></tr><tr><td>14</td><td>3-1601</td><td>3单元顶楼水箱泵噪音</td><td>房修已跟进，12月更换</td></tr><tr><td>22</td><td>10-302</td><td>1.一楼门把手掉漆</td><td>1.等待维修</td></tr><tr><td>38</td><td>8-302</td><td>对门公区放自行车，水表间放杂物</td><td>已和对门进行沟通，街道和片区民警也上门进行沟通，由民警进行协调。</td></tr><tr><td>53</td><td>11-1006/11-901/11-1001/11-301/11-501/11-906/11-1501等大部分业主</td><td>连廊要求加装玻璃窗户（台风天雨水严重，门缝漏风漏水至户内</td><td>已沟通，不满意希望跟进</td></tr><tr><td>54</td><td>11-307/11-1006</td><td>反馈推拉门重（尤其老年人入住居多）</td><td>已沟通，不满意希望跟进</td></tr><tr><td>55</td><td>11-1601</td><td>对私密隐私极为注重，对保洁要求较高，欠费业主</td><td>拒绝沟通</td></tr></tbody></table>
 </div>
 
 <div class="panel" data-tab="12345客诉">
 <h2>12345客诉（8条）</h2>
-<table><thead><tr><th>序号</th><th>住户代号</th><th>投诉核心问题</th><th>处理进展</th><th>处理日期</th></tr></thead><tbody><tr><td>1</td><td>住户P</td><td>该户居民频繁带人看房，产生噪音扰民；业主向物业反馈后，物业未有效处置，被投诉不作为</td><td>住户P为地产未售房源，地产营销需正常带看，已和营销对接合作中介，明确小区看房登记制度，要求带看过程降低噪音。</td><td>7.22</td></tr><tr><td>2</td><td>住户Q</td><td>业主放置在楼道内的折叠自行车，物业在无任何提前通知的情况下，擅自移至地下车库</td><td>业主将折叠自行车多次放在住户P门口，地产营销和管家多次提醒未果，物业管家配合保安进行现场搬离至非机动车指定停放区域，并全程视频，已发送业主。已和业主电话及当面解释事情缘由，业主已表示谅解。</td><td>7.22</td></tr><tr><td>3</td><td>住户B</td><td>业主家中漏水报修，物业管家告知无房修服务，台风天气也未提供维修支持，业主表示强烈不满</td><td>7.13地产房修部门已上门查看，窗户内有水的问题是因为台风天气风力过大将窗户泄水口的水，压进密封条内，系统窗的设计抗风等级为6级，如果超过6级风力，会将雨水压进密封条，属于常规现象，业主表示认可。</td><td>7.13</td></tr><tr><td>4</td><td>住户B</td><td>业主家中漏水报修，物业管家告知无房修服务，台风天气也未提供维修支持；业主质疑缴纳物业费后未得到对应服务，不满物业擅自办结工单、未正面回应诉求</td><td>（无进展记录）</td><td>—</td></tr><tr><td>5</td><td>住户A</td><td>小区电梯门禁长期不启用，快递员、外卖员随意进出园区，频繁占用电梯运载包裹，与业主发生争执；外来人员可随意混入小区，被投诉物业管理不作为</td><td>7.17日下午6点 住户A业主在等电梯的时候等的时间较久，以为圆通快递员每层都按电梯键送快递，圆通快递员长时间占用电梯。业主对此不满，随后快递员和业主双方起口角冲突。这户业主比较气愤，随后业主将物业和快递员一起投诉。快递员已上门道歉，快递公司对其降星级及罚款3000元。回访中业主表示物业需有明确的安保管理方案。</td><td>7.22</td></tr><tr><td>6</td><td>住户A</td><td>小区物业费7.8元,公共区域保洁工具混用，无流动清水，楼内异味。快递人员随意进出，梯控配置问题诉求</td><td>已电话沟通，已完成梯控测试，待业主征询。已要求保洁形成规范可视化作业，每日中午拖把抹布晾晒。快递人员均已实名登记并签署承诺书。</td><td>7.28</td></tr><tr><td>7</td><td>住户A</td><td>物业承诺8月3日在地库单元大门安装限位器，逾期未落实；电梯加装空调说法前后不一，物业沟通反馈不到位</td><td>关于小区外围那一栋楼1层加装限位器目前已经加装完成。B1层单元大门整个小区都是没有限位器状态，有部分业主进出不关门的习惯，物业能做的是每两个小时关单元门一次。
-关于电梯加装空调的事情，对于业主提及的电梯维保人员相关说法，因该人员非我司物业服务人员，其言论不代表物业方立场，故我司不予回应。关于业主说电梯加装空调事，物业多次联系开发商，开发商明确回复这是交付标准。</td><td>8.17</td></tr><tr><td>8</td><td>住户A</td><td>出租公寓、商业与住宅小区共用地下车库，外来人员随意进出，地库安全隐患，限位器安装、物业费使用相关问题</td><td>8.28业主、居委、物业三方一起当面沟通，逐一和业主解释。1、关于小区楼栋布局及外来人员发传单问题
+<table><thead><tr><th>序号</th><th>房号</th><th>投诉核心问题</th><th>处理进展</th><th>处理日期</th></tr></thead><tbody><tr><td>1</td><td>11单元1207室</td><td>该户居民频繁带人看房，产生噪音扰民；业主向物业反馈后，物业未有效处置，被投诉不作为</td><td>11-1207为地产未售房源，地产营销需正常带看，已和营销对接合作中介，明确小区看房登记制度，要求带看过程降低噪音。</td><td>7.22</td></tr><tr><td>2</td><td>11单元1208室</td><td>业主放置在楼道内的折叠自行车，物业在无任何提前通知的情况下，擅自移至地下车库</td><td>业主将折叠自行车多次放在11-1207单元门口，地产营销和管家多次提醒未果，物业管家配合保安进行现场搬离至非机动车指定停放区域，并全程视频，已发送业主。已和业主电话及当面解释事情缘由，业主已表示谅解。</td><td>7.22</td></tr><tr><td>3</td><td>9单元802室</td><td>业主家中漏水报修，物业管家告知无房修服务，台风天气也未提供维修支持，业主表示强烈不满</td><td>7.13地产房修部门已上门查看，窗户内有水的问题是因为台风天气风力过大将窗户泄水口的水，压进密封条内，系统窗的设计抗风等级为6级，如果超过6级风力，会将雨水压进密封条，属于常规现象，业主表示认可。</td><td>7.13</td></tr><tr><td>4</td><td>9单元802室</td><td>业主家中漏水报修，物业管家告知无房修服务，台风天气也未提供维修支持；业主质疑缴纳物业费后未得到对应服务，不满物业擅自办结工单、未正面回应诉求</td><td>（无进展记录）</td><td>None</td></tr><tr><td>5</td><td>7单元701室</td><td>小区电梯门禁长期不启用，快递员、外卖员随意进出园区，频繁占用电梯运载包裹，与业主发生争执；外来人员可随意混入小区，被投诉物业管理不作为</td><td>7.17日下午6点 7-701业主在等电梯的时候等的时间较久，以为圆通快递员每层都按电梯键送快递，圆通快递员长时间占用电梯。业主对此不满，随后快递员和业主双方起口角冲突。这户业主比较气愤，随后业主将物业和快递员一起投诉。快递员已上门道歉，快递公司对其降星级及罚款3000元。回访中业主表示物业需有明确的安保管理方案。</td><td>7.22</td></tr><tr><td>6</td><td>7单元701室</td><td>小区物业费7.8元,公共区域保洁工具混用，无流动清水，楼内异味。快递人员随意进出，梯控配置问题诉求</td><td>已电话沟通，已完成梯控测试，待业主征询。已要求保洁形成规范可视化作业，每日中午拖把抹布晾晒。快递人员均已实名登记并签署承诺书。</td><td>7.28</td></tr><tr><td>7</td><td>7单元701室</td><td>物业承诺8月3日在地库单元大门安装限位器，逾期未落实；电梯加装空调说法前后不一，物业沟通反馈不到位</td><td>关于小区外围那一栋楼1层加装限位器目前已经加装完成。B1层单元大门整个小区都是没有限位器状态，有部分业主进出不关门的习惯，物业能做的是每两个小时关单元门一次。
+关于电梯加装空调的事情，对于业主提及的电梯维保人员相关说法，因该人员非我司物业服务人员，其言论不代表物业方立场，故我司不予回应。关于业主说电梯加装空调事，物业多次联系开发商，开发商明确回复这是交付标准。</td><td>8.17</td></tr><tr><td>8</td><td>7单元701室</td><td>出租公寓、商业与住宅小区共用地下车库，外来人员随意进出，地库安全隐患，限位器安装、物业费使用相关问题</td><td>8.28业主、居委、物业三方一起当面沟通，逐一和业主解释。1、关于小区楼栋布局及外来人员发传单问题
 小区规划确有两栋楼宇位于围墙之外（含对外出租公寓及底层商业），此为项目交付时的既定事实。关于发传单一事，我们查阅安保巡逻记录，该情况仅发生于今年上半年，为个别人员趁门禁开启间隙混入，当日已当场制止并清理。此后至今，未再发现同类现象。我司已要求安保团队加强对外围楼栋门厅的巡查频次。
 2、关于B1层（地库）安装限位器的承诺与决策
 此前沟通中提及的“限位器”系指一层大堂大门的安装事项（该大门已加装并保持常闭）。对于B1层地库门，我司经工程评估后决定不予加装限位器，原因如下：
@@ -138,15 +116,15 @@ td{white-space:pre-line}
 该说法与事实严重不符。小区所有单元门门属于小区共有设施，物业安装目的是改善所有楼栋的出入管理也是当初应这户投诉的所求。现在又拿这个事情投诉物业，物业不能理解。
 关于底层商铺及外部公寓大门管理现状
 外部公寓所在的楼栋一层大门已安装限位器，目前处于常闭状态。底层商业目前空置未对外经营，暂不涉及商业客流带来的安全问题。</td><td>8.26</td></tr></tbody></table>
-<div class="note">住户A占4条、住户B占2条，重复户是客诉风险点。处理日期原表未标注年份。</div>
+<div class="note">7单元701室占4条、9单元802室占2条，重复户是客诉风险点。处理日期原表未标注年份。</div>
 </div>
 
 <div class="panel" data-tab="未关闭清单">
 <h2>未关闭清单</h2>
 <h3>报修未关闭（6条）</h3>
-<table><thead><tr><th>工单号</th><th>日期</th><th>主分类</th><th>状态</th><th>内容</th><th>责任/维修单位</th></tr></thead><tbody><tr><td>BX261009045193</td><td>2026-10-09</td><td>室内维修</td><td>待处理</td><td>123</td><td>—</td></tr><tr><td>BX260813074091</td><td>2026-08-13</td><td>找施工方维修</td><td>处理中</td><td>住户R、住户S客厅及主卧顶面渗水</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260812065284</td><td>2026-08-12</td><td>找施工方维修</td><td>处理中</td><td>窗户渗漏水，包含本次白海豚台风天气40户漏水</td><td>上海瑞衡门窗有限公司</td></tr><tr><td>BX260706028636</td><td>2026-07-06</td><td>找施工方维修</td><td>处理中</td><td>6单元B1北侧出墙套管漏水；7单元污水井未找到；7、5、6、3、9、单元公共楼梯间渗水、住户R主卫出墙套管渗水</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260417039423</td><td>2026-04-17</td><td>找施工方维修</td><td>处理中</td><td>非机动车库坡道集水井排水泵噪音影响业主正常生活</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260313022442</td><td>2026-03-13</td><td>找施工方维修</td><td>处理中</td><td>非机动车库坡道改造</td><td>上海建工集团股份有限公司</td></tr></tbody></table>
+<table><thead><tr><th>工单号</th><th>日期</th><th>主分类</th><th>状态</th><th>内容</th><th>责任/维修单位</th></tr></thead><tbody><tr><td>BX261009045193</td><td>2026-10-09</td><td>室内维修</td><td>待处理</td><td>123</td><td>—</td></tr><tr><td>BX260813074091</td><td>2026-08-13</td><td>找施工方维修</td><td>处理中</td><td>3-1702、6-1702客厅及主卧顶面渗水</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260812065284</td><td>2026-08-12</td><td>找施工方维修</td><td>处理中</td><td>窗户渗漏水，包含本次白海豚台风天气40户漏水</td><td>上海瑞衡门窗有限公司</td></tr><tr><td>BX260706028636</td><td>2026-07-06</td><td>找施工方维修</td><td>处理中</td><td>6单元B1北侧出墙套管漏水；7单元污水井未找到；7、5、6、3、9、单元公共楼梯间渗水、3-1702主卫出墙套管渗水</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260417039423</td><td>2026-04-17</td><td>找施工方维修</td><td>处理中</td><td>非机动车库坡道集水井排水泵噪音影响业主正常生活</td><td>上海建工集团股份有限公司</td></tr><tr><td>BX260313022442</td><td>2026-03-13</td><td>找施工方维修</td><td>处理中</td><td>非机动车库坡道改造</td><td>上海建工集团股份有限公司</td></tr></tbody></table>
 <h3>业主投诉未解决（7条）</h3>
-<table><thead><tr><th>序号</th><th>住户代号</th><th>投诉内容</th><th>跟进情况</th></tr></thead><tbody><tr><td>8</td><td>住户D</td><td>1.B1门把手凹洞/1楼掉漆
+<table><thead><tr><th>序号</th><th>房号</th><th>投诉内容</th><th>跟进情况</th></tr></thead><tbody><tr><td>8</td><td>3-202</td><td>1.B1门把手凹洞/1楼掉漆
 2.2356架空层墙面底部渗漏
 3.11楼m层人员任意进出，门不关上，渗漏水
 4.b1-b2车库墙面底部渗漏。坡道渗漏
@@ -154,13 +132,13 @@ td{white-space:pre-line}
 6.可视一直检测失败</td><td>1.暂时无法解决
 2.已告知房修质保期修复
 3.巡检关注
-其余已线下沟通</td></tr><tr><td>14</td><td>住户E</td><td>顶楼水箱泵噪音</td><td>房修已跟进，12月更换</td></tr><tr><td>22</td><td>住户F</td><td>1.一楼门把手掉漆</td><td>1.等待维修</td></tr><tr><td>38</td><td>住户G</td><td>对门公区放自行车，水表间放杂物</td><td>已和对门进行沟通，街道和片区民警也上门进行沟通，由民警进行协调。</td></tr><tr><td>53</td><td>住户C/住户H/住户I/住户J/住户K/住户L/住户M等大部分业主</td><td>连廊要求加装玻璃窗户（台风天雨水严重，门缝漏风漏水至户内</td><td>已沟通，不满意希望跟进</td></tr><tr><td>54</td><td>住户N/住户C</td><td>反馈推拉门重（尤其老年人入住居多）</td><td>已沟通，不满意希望跟进</td></tr><tr><td>55</td><td>住户O</td><td>对私密隐私极为注重，对保洁要求较高</td><td>拒绝沟通</td></tr></tbody></table>
+其余已线下沟通</td></tr><tr><td>14</td><td>3-1601</td><td>3单元顶楼水箱泵噪音</td><td>房修已跟进，12月更换</td></tr><tr><td>22</td><td>10-302</td><td>1.一楼门把手掉漆</td><td>1.等待维修</td></tr><tr><td>38</td><td>8-302</td><td>对门公区放自行车，水表间放杂物</td><td>已和对门进行沟通，街道和片区民警也上门进行沟通，由民警进行协调。</td></tr><tr><td>53</td><td>11-1006/11-901/11-1001/11-301/11-501/11-906/11-1501等大部分业主</td><td>连廊要求加装玻璃窗户（台风天雨水严重，门缝漏风漏水至户内</td><td>已沟通，不满意希望跟进</td></tr><tr><td>54</td><td>11-307/11-1006</td><td>反馈推拉门重（尤其老年人入住居多）</td><td>已沟通，不满意希望跟进</td></tr><tr><td>55</td><td>11-1601</td><td>对私密隐私极为注重，对保洁要求较高，欠费业主</td><td>拒绝沟通</td></tr></tbody></table>
 </div>
 
 <div class="panel" data-tab="使用说明">
 <h2>使用说明</h2>
 <p>本看板按WorkBuddy工作台模型制作（蓝色横幅、工具栏、指标卡、页签导航），内容全部来自Andy提供的四张表：报事报修工单列表（2026年更新导出751条）、咨询建议工单列表2765（取2026年）、12.7业主投诉表、12345客诉单。</p>
-<p>口径：只含2026年数据；咨询去重剔除测试单与同日重复6条；报修分类为找施工方优先判定；业主投诉与12345无年份如实保留；联系电话未上看板；链接版的具体房号已用住户代号替代（同一住户代号前后一致，重复次数不变），含房号的明细以本机原表和本地文件为准。点工具栏「编辑模式」后，指标卡、条形图数字、表格、说明文字都能直接点击修改，改完自动保存在本机浏览器；「导出数据」可备份成文件，「导入数据」可恢复，「恢复默认」回到最初填好的数据。换电脑前先导出备份。数据更新时重新导出四表即可刷新。</p>
+<p>口径：只含2026年数据；咨询去重剔除测试单与同日重复6条；报修分类为找施工方优先判定；业主投诉与12345无年份如实保留；联系电话未上看板。点工具栏「编辑模式」后，指标卡、条形图数字、表格、说明文字都能直接点击修改，改完自动保存在本机浏览器；「导出数据」可备份成文件，「导入数据」可恢复，「恢复默认」回到最初填好的数据。换电脑前先导出备份。数据更新时重新导出四表即可刷新。</p>
 </div>
 
 <footer>古北悦公馆 · 工单客诉运营看板 · 数据来源：报事报修/咨询建议/业主投诉/12345客诉四表 · 2026-12-15</footer>
@@ -176,20 +154,13 @@ function filterMonth(){const m=document.getElementById('monthSel').value;
 document.getElementById('monthInfo').textContent=m?m+'：报修'+(repMonth[m]||0)+'条，咨询'+(consMonth[m]||0)+'条':'全年：报修751条，咨询1890条';}
 document.getElementById('monthSel').onchange=filterMonth;filterMonth();
 const KEY='gubei-kanban-2026-edits';
-let memStore=null, storageOK=true;
-function storeGet(){try{return localStorage.getItem(KEY)}catch(e){storageOK=false;return memStore}}
-function storeSet(v){try{localStorage.setItem(KEY,v)}catch(e){storageOK=false;memStore=v}}
-function storeRemove(){try{localStorage.removeItem(KEY)}catch(e){} memStore=null}
-document.querySelectorAll('table').forEach(tb=>{const heads=[...tb.querySelectorAll('thead th')].map(th=>th.textContent.trim());
-tb.querySelectorAll('tbody tr').forEach(tr=>{[...tr.children].forEach((td,i)=>{if(heads[i])td.dataset.label=heads[i];});});});
-function showTip(msg,color){const t=document.getElementById('saveTip');t.style.color=color||'#16a34a';t.textContent=msg;setTimeout(()=>t.textContent='',3500);}
 const editables=[...document.querySelectorAll('.kpi .v,.kpi .l,.kpi .s,.bar-label,.bar-val,td,.note,.alert,.banner p,h2,h3')];
 editables.forEach((el,i)=>{el.dataset.edit='e'+i;});
 function applyEdits(map){editables.forEach(el=>{const v=map[el.dataset.edit];if(v!==undefined)el.innerHTML=v;});recalcBars();}
-function loadEdits(){try{return JSON.parse(storeGet()||'{}')}catch(e){return{}}}
+function loadEdits(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
 function saveEdits(){const map={};editables.forEach(el=>map[el.dataset.edit]=el.innerHTML);
-storeSet(JSON.stringify(map));
-showTip(storageOK?'已自动保存 '+new Date().toLocaleTimeString():'本次修改已保留，关掉前请导出备份');}
+localStorage.setItem(KEY,JSON.stringify(map));
+const t=document.getElementById('saveTip');t.textContent='已自动保存 '+new Date().toLocaleTimeString();setTimeout(()=>t.textContent='',2500);}
 function recalcBars(){document.querySelectorAll('.panel').forEach(p=>{
 const groups={};p.querySelectorAll('.bar-row').forEach(r=>{const parent=r.parentElement;(groups[parent.dataset.gid||(parent.dataset.gid=Math.random())]=groups[parent.dataset.gid]||[]).push(r);});
 Object.values(groups).forEach(rows=>{const vals=rows.map(r=>parseFloat(r.querySelector('.bar-val').textContent)||0);const mx=Math.max(...vals,1);
@@ -201,15 +172,11 @@ const b=document.getElementById('editBtn');b.classList.toggle('on',editing);b.te
 if(!editing)saveEdits();}
 document.addEventListener('input',e=>{if(editing&&e.target.dataset&&e.target.dataset.edit){recalcBars();}});
 document.addEventListener('focusout',e=>{if(editing&&e.target.dataset&&e.target.dataset.edit)saveEdits();});
-function exportData(){saveEdits();const blob=new Blob([storeGet()||'{}'],{type:'application/json'});
+function exportData(){saveEdits();const blob=new Blob([localStorage.getItem(KEY)],{type:'application/json'});
 const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='古北悦公馆看板数据备份.json';a.click();}
 function importData(input){const f=input.files[0];if(!f)return;const r=new FileReader();
-r.onload=()=>{try{const map=JSON.parse(r.result);storeSet(JSON.stringify(map));applyEdits(map);showTip('导入成功');}catch(e){showTip('文件格式不对，导入失败','#dc2626');}};r.readAsText(f);}
-let resetArmed=false;
-function resetData(){const b=document.getElementById('resetBtn');
-if(!resetArmed){resetArmed=true;b.textContent='确认恢复？改过的内容会清掉';b.style.background='#fef2f2';b.style.borderColor='#fca5a5';
-setTimeout(()=>{resetArmed=false;b.textContent='恢复默认';b.style.background='';b.style.borderColor='';},4000);return;}
-storeRemove();location.reload();}
+r.onload=()=>{try{const map=JSON.parse(r.result);localStorage.setItem(KEY,JSON.stringify(map));applyEdits(map);alert('导入成功');}catch(e){alert('文件格式不对，导入失败');}};r.readAsText(f);}
+function resetData(){if(confirm('恢复到最初填好的数据？你改过的内容会清掉。')){localStorage.removeItem(KEY);location.reload();}}
 applyEdits(loadEdits());
 
 </script></body></html>
